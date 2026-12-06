@@ -9,6 +9,88 @@ Motor de aprendizado: `liam/` (Score LIAM, efeitos bayesianos, Thompson sampling
 
 Referências de padrão: W1 Consultoria e Portfel (wealth/consultoria premium).
 Objetivo: autoridade e sofisticação com utilidade. A Ludo fala como um family office, não como uma fintech de varejo.
+**Meta (06/12/2026): 100 mil visualizações em 30 dias e 20 mil seguidores até julho de 2027** (seção abaixo).
+
+## Meta e estratégia de crescimento (regra do usuário, 06/12/2026)
+**Meta até julho de 2027 (alvo interno: 30/06/2027):** 100 mil visualizações na janela móvel de 30 dias e
+20 mil seguidores em @luisdornela.oficial. Toda decisão de pauta, formato e horário é julgada por essas duas
+medidas; engajamento, alcance e Score são meios. O usuário pediu para ajustar a estratégia e fazer o que for
+necessário para chegar lá.
+
+Ponto de partida (06/12/2026): 15.806 seguidores (-77 desde 01/10) e ~11 mil visualizações em 30 dias (soma dos
+posts). Artes: mediana de ~80 views por post (alcance de 0,3% da base). Reels gravados pelo Luis: 240 a 610 views.
+Concorrentes diretos: 2,7 mil a 12 mil views por Reels (Blue3, Fami, W1, EQI, Portfel, AUVP).
+
+| Fim do mês | Views em 30 dias | Seguidores |
+|---|---|---|
+| dez/2026 | 15 mil | 15.850 |
+| jan/2027 | 25 mil | 16.150 |
+| fev/2027 | 40 mil | 16.650 |
+| mar/2027 | 55 mil | 17.300 |
+| abr/2027 | 70 mil | 18.050 |
+| mai/2027 | 85 mil | 18.950 |
+| jun/2027 | 100 mil | 20.000 |
+
+Julho é margem. A trajetória está em `TRAJETORIA` (`liam/liam.py`) e o relatório diário abre com o "Painel da
+meta". Duas semanas seguidas abaixo da trajetória = replanejar no PDCA: trocar formato, tema ou distribuição,
+não só repetir com mais volume.
+
+**Princípios (dados da conta + regras de distribuição do Instagram)**
+1. Visualização e seguidor novo vêm de quem ainda não segue: Reels, compartilhamentos, collabs e busca.
+   A base atual quase não reage, então crescer não depende dela.
+2. Os sinais que mais pesam na distribuição são tempo assistido, envios por alcance e curtidas por alcance.
+   Todo post precisa de um motivo para ser enviado a alguém ou salvo.
+3. Vídeo real do Luis é o formato da meta. Arte estática sustenta a presença, mas não entrega a meta sozinha:
+   60 artes por mês rendem cerca de 5 mil views.
+
+**Alavancas, em ordem de prioridade**
+1. **Reels com o Luis: 5 por semana (mínimo 4), na vaga nobre.** Desempenho esperado: mediana de 1.000 views por
+   Reels até 28/02/2027 e de 3.000 até 30/06/2027.
+   - Série-âncora "Pergunta do dia": as perguntas sobre dinheiro mais buscadas, respondidas pelo Luis em 20 a 45 s
+     (máximo 60). Outras: "Em 30 segundos" (a notícia do dia e o que muda no bolso) e cortes de podcast,
+     entrevistas, palestras e eventos.
+   - Estrutura: nos 2 primeiros segundos, a pergunta ou a afirmação, falada e escrita na tela; a resposta direta
+     logo em seguida; até 2 pontos de apoio; fecho com convite para seguir. Uma ideia por vídeo. Sem vinheta e
+     sem apresentação ("Olá, eu sou...").
+   - Embalagem (LIAM): legenda queimada, título na tela, capa com a pergunta em até 6 palavras, legenda do post
+     começando pela pergunta com a palavra-chave.
+   - Fornecimento: toda sexta o LIAM entrega os roteiros da semana seguinte (página "🎬 Roteiros de gravação" no
+     Notion). O Luis grava em uma sessão e a equipe sobe os arquivos originais numa subpasta
+     `AAMMDD_Gravacao_Reels` da pasta do Drive; a rotina de mídias corta e legenda. Vídeo bruto passa pela pasta
+     antes de ser publicado, para sair com legenda, título, capa e horário certos.
+2. **Carrossel e Feed "para enviar e salvar" (vaga variada).** Só entra o que passa no teste: "alguém mandaria
+   isto para um amigo, sócio ou cônjuge, ou salvaria para consultar?".
+   - Passam: checklist, passo a passo, comparativo A x B, prazos e calendário, erros comuns, perguntas para fazer
+     antes de decidir, frase do Luis.
+   - Não passam: dado isolado, resumo genérico da semana, manifesto institucional sem pessoas, notícia sem ação
+     para o leitor.
+   - Capa: promessa específica com a palavra que a pessoa buscaria ("13º: o que pagar primeiro"), não título
+     institucional. Último slide: "Envie para quem precisa decidir isso" e "Siga @luisdornela.oficial".
+3. **Stories todos os dias** (2 por dia, quando o token da Meta estiver no Make): o Reels do dia, bastidor real e
+   chamada para o carrossel.
+4. **Distribuição** (depende do Luis e da equipe; registrar no PDCA quando acontecer): collab nos Reels com
+   @ludogroup.oficial, convidados, parceiros e eventos; sócios e equipe compartilham o Reels do dia nos Stories;
+   convite aos clientes para seguir (e-mail, WhatsApp, assinatura, eventos).
+5. **Busca.** Posts de contas profissionais aparecem no Google e a busca do Instagram lê o texto: primeira linha
+   da legenda com a pergunta ou a palavra-chave, texto na tela, 3 a 5 hashtags específicas (o Instagram limita a 5).
+
+**Chamada para ação.** Crescimento primeiro: "Siga @luisdornela.oficial para [benefício]" e/ou "Envie para quem
+[situação]". O convite comercial ("Converse com um especialista Ludo pelo direct.") fica para posts de produto
+ou de prazo, em até 1 de cada 3.
+
+**Temas.** 70% de demanda ampla (IR, 13º, aposentadoria, dívidas, reserva, casa e financiamento, câmbio e viagem,
+impostos da empresa, herança, seguros), sempre ligada a uma solução do grupo; 30% marca, bastidores e eventos.
+Gancho na linguagem de quem busca, não na de quem vende. O tom segue sóbrio: nada de promessa, exagero ou isca.
+
+**Medição.** O Make coleta todo dia às 05:10 os seguidores e os últimos 20 posts. Na Fila, atualize as métricas
+só dos posts dos últimos 3 dias; às segundas, dos últimos 14. No PDCA de segunda: views em 30 dias e seguidores
+contra a trajetória, mediana de views por formato, os 3 melhores e os 3 piores posts e a decisão da semana.
+
+**Aguardando decisão do usuário (não executar sem liberação no Manual):** tráfego pago (impulsionar os melhores
+Reels), vídeos do Luis feitos com IA, convite automático de collab e Trial Reels (teste com não seguidores).
+
+**Sem atalhos:** nada de compra de seguidores, automação de seguir e curtir ou grupos de engajamento. Inflam o
+número, derrubam o alcance e põem a conta em risco.
 
 ## Público (regra do usuário, 22/10/2026)
 A Ludo não atende só médicos. O conteúdo fala com todos os clientes do grupo: pessoas e famílias que querem
@@ -70,8 +152,10 @@ testes A/B e a própria grade semanal abaixo. Toda mudança relevante vai para o
   proteção, sucessão, eficiência tributária, governança, longo prazo, decisão.
 - Evitar: gírias, exclamações em excesso, "imperdível", "segredo", "fique rico", promessas, superlativos.
 - Emojis na legenda: no máximo 1, preferencialmente nenhum.
-- Legenda: gancho de 1 linha, 3 a 6 parágrafos curtos, fechamento com convite discreto
-  ("Converse com um especialista Ludo pelo direct."), 3 a 5 hashtags sóbrias.
+- Legenda: primeira linha com a pergunta ou a palavra-chave que a pessoa buscaria, 3 a 6 parágrafos curtos,
+  fechamento com a chamada de crescimento ("Siga @luisdornela.oficial para ..." e/ou "Envie para quem ...") e,
+  em posts de produto ou prazo (até 1 em cada 3), o convite discreto "Converse com um especialista Ludo pelo
+  direct."; 3 a 5 hashtags específicas (o Instagram limita a 5).
 
 ## Pilares
 1. Contexto & Mercado – notícia em evidência → impacto para pessoas, famílias ou empresas → solução do grupo.
@@ -89,14 +173,17 @@ testes A/B e a própria grade semanal abaixo. Toda mudança relevante vai para o
 | Terça | Feed (1 arte) | Estrutura & Patrimônio |
 | Quarta | Carrossel (5 slides) | Proteção ou Gestão da empresa |
 | Quinta | Feed (1 arte) | Gestão da empresa / educativo |
-| Sexta | Carrossel "Resumo da Semana" (5 slides) | Contexto & Mercado (4 fatos + fechamento) |
+| Sexta | Carrossel (5 slides) | Contexto & Mercado (tema da semana com prazo ou lista prática) |
 | Sábado | Feed (1 arte) | Manifesto & Marca, Bastidores ou dica rápida |
 | Domingo | Feed (manifesto ou reflexão) | Manifesto & Marca |
-## Frequência (regra do usuário, 14/10/2026)
+## Frequência (regra do usuário, 14/10/2026; prioridade das vagas ajustada em 06/12/2026)
 - Feed: 2 publicações por dia, em janelas diferentes. Uma de vídeo real da equipe (corte do Banco de mídia,
   dentro do limite por pasta) só quando houver gravação real disponível; a outra alternando entre Feed e
   Carrossel. Sem vídeo real disponível, as duas são Feed e Carrossel (uma de cada).
   A grade acima indica o formato da vaga variada (a grade de 26/10/2026 trocou os Reels por Feed/Carrossel).
+- Vaga nobre = noite (agendar 20:55, sai às 21h): é do Reels sempre que houver um; sem Reels, da frase do Luis.
+  A vaga variada vai para 11:55 ou 17:55. O motor pode mudar a faixa com evidência forte.
+- Com poucos cortes disponíveis, distribua-os ao longo da semana (um por dia) em vez de gastar todos de uma vez.
 
 ## Limite de posts estatísticos (regra do usuário, 28/11/2026)
 - No máximo 2 publicações estatísticas por dia, somando Feed, Carrossel, Reels e Stories: tudo o que tem Data
@@ -198,6 +285,10 @@ máximo 5 fotos (ideal 4) e 3 cortes de vídeo (ideal 2) no total, somando todos
 de um carrossel conta. Repetir nos Stories o post do próprio dia não conta. Atingido o teto, a pasta está
 encerrada: o restante dela vai para "descartado" no Banco de mídia. Exemplo: a pasta da Dengo (O Médico CEO,
 26/09) já usou 7 fotos e 2 cortes e foi encerrada em 19/10/2026.
+Sessões de gravação para Reels (subpasta `AAMMDD_Gravacao_Reels`, um take por tema): cada take é um conteúdo
+diferente e rende 1 Reels e o Story dele. O limite de 3 cortes vale para evento, palestra, entrevista e podcast
+(o motivo da regra é não repetir o mesmo evento); nas sessões por tema vale 1 Reels por take. Fotos seguem o
+limite normal (06/12/2026).
 
 ## Imagens no estilo dos concorrentes (regra do usuário, 19/10/2026)
 Com pouca foto real disponível, crie imagens e fotos como as dos posts de maior engajamento dos concorrentes e
@@ -222,6 +313,7 @@ início da janela (06:55, 11:55, 17:55 ou 20:55) para sair na hora cheia, e use 
 - Reels de artes (`reel`): desativado desde 26/10/2026 (regra do usuário: vídeo só com gravação real).
 - Reels com vídeo real: corte pronto do Banco de mídia, usado como está (Link → "Link do vídeo", Capa → "Link da
   imagem", Layout "video"); ou `reel_de_video("fotos/<video>", "posts/...mp4", title=[...], duracao=...)`.
+  Duração ideal de 20 a 45 s (máximo 60), com a pergunta ou a afirmação nos 2 primeiros segundos.
 - Story: 1 JPEG 1080x1920 (set_formato("story"); layouts editorial, numero, foto, frase, manifesto) → "Link da imagem",
   ou vídeo 9:16 de 3 a 60 s, só com gravação real → "Link do vídeo" (+ capa em "Link da imagem"). Formato "Story" na Fila. Sem link,
   enquete ou figurinhas pela API: a arte se explica sozinha (ex.: dado-chave + "post completo no perfil").

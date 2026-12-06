@@ -35,5 +35,24 @@ o LIAM só usa fotos que passam no "Padrão de imagem do Luis" (`marca/ESTRATEGI
   remota: grave o seu lado no próprio celular ou peça o arquivo em alta à emissora; a imagem da videochamada
   não serve para fotos.
 
+## Gravação de Reels (padrão de 06/12/2026)
+
+A meta do perfil é chegar a 100 mil visualizações em 30 dias e 20 mil seguidores até julho de 2027, e o formato
+que leva até lá é o Reels com o Luis respondendo, em menos de 1 minuto, às perguntas que as pessoas mais fazem
+sobre dinheiro. O LIAM entrega os roteiros toda sexta (página "🎬 Roteiros de gravação" no Notion) e cuida da
+edição. Da equipe, o que mais ajuda:
+
+- **Uma sessão por semana**, com 6 a 10 respostas. Subpasta `AAMMDD_Gravacao_Reels`, **um arquivo por tema**
+  (nomeie pelo tema, ex.: `ipva-a-vista-ou-parcelado.mov`).
+- **Arquivo original, antes de publicar.** Suba o vídeo bruto na pasta do Drive em vez de postar direto: o LIAM
+  devolve o Reels com legenda, título, capa e horário certos, e os dados mostram qual formato rende mais.
+- **Imagem:** celular na vertical, em 4K ou 1080p, na altura dos olhos, a um braço de distância; luz de frente
+  (janela ou ring light); fundo limpo; olhar para a lente. Deixe um respiro acima da cabeça e na parte de baixo
+  do quadro (título e legenda entram ali).
+- **Som:** microfone de lapela ou ambiente silencioso. Áudio ruim derruba o vídeo mais do que imagem ruim.
+- **Fala:** comece pela pergunta ou pela resposta, sem "olá" nem apresentação. Uma ideia por vídeo, de 20 a 45
+  segundos. Termine com "me segue para..." ou "manda para quem...". Errou? Respire e repita a frase: o corte resolve.
+- **Sem compromisso de resultado:** nada de promessa de rentabilidade nem recomendação de investimento específica.
+
 Atenção: este repositório é público. Coloque na pasta só material que pode ir para o Instagram e com
 autorização de quem aparece. Não é preciso apagar nada depois: o LIAM controla o que já foi tratado.

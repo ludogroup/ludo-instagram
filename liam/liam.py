@@ -7,13 +7,18 @@ Motor de aprendizado do Instagram da Ludo (PDCA + machine learning bayesiano).
 Entrada: exports JSON das consultas SQL do Notion (ver liam/README.md).
 Saída (pasta --saida, padrão liam/saida/):
   scores.json        Score LIAM e métricas por post (para gravar na Fila)
-  recomendacao.json  efeitos por variável, P(melhor), plano do dia e radar de concorrentes
+  recomendacao.json  efeitos por variável, P(melhor), plano do dia, painel da meta e radar de concorrentes
   relatorio.md       resumo legível (vai para a página LIAM no Notion)
+
+Meta do usuário (06/12/2026): 100 mil visualizações na janela de 30 dias e 20 mil seguidores até julho de
+2027. O relatório abre com o "Painel da meta" (onde a conta está contra a trajetória mês a mês) e os pontos
+de cada post medem o que a meta mede.
 
 Método
   1. Cada post vira uma observação: y = ln(1 + pontos), com pontos =
-     0,05·alcance + curtidas + 2·comentários + 3·salvamentos + 4·compartilhamentos
-     + 5·seguidores ganhos + 0,5·visitas ao perfil.
+     visualizações + 30·compartilhamentos + 15·salvamentos + 10·comentários + 3·curtidas
+     + 50·seguidores ganhos + 5·visitas ao perfil (até 05/12/2026: 0,05·alcance + curtidas +
+     2·comentários + 3·salvamentos + 4·compartilhamentos + 5·seguidores + 0,5·visitas).
   2. Regressão linear bayesiana (ridge) com todas as características ao mesmo tempo
      (formato, pilar, gancho, layout, tema, origem, faixa, dia, humano): cada opção
      ganha um coeficiente; e^coef = efeito multiplicativo sobre os pontos. Estimar
@@ -45,8 +50,23 @@ except Exception:  # pragma: no cover
     SP = timezone(timedelta(hours=-3))
 
 # --------------------------------------------------------------------------- parâmetros
-PESOS = {"alcance": 0.05, "curtidas": 1.0, "comentarios": 2.0, "salvos": 3.0,
-         "compart": 4.0, "seguidores": 5.0, "visitas": 0.5}
+# Meta do usuário (06/12/2026): 100 mil visualizações na janela móvel de 30 dias e 20 mil seguidores até
+# julho de 2027. Os pontos passam a medir o que a meta mede: visualizações, mais os sinais que levam o post a
+# quem ainda não segue (compartilhamentos e salvamentos pesam mais que curtidas) e os seguidores ganhos.
+# Leitura: 1 ponto = 1 visualização; um compartilhamento vale 30 visualizações.
+PESOS = {"views": 1.0, "compart": 30.0, "salvos": 15.0, "comentarios": 10.0, "curtidas": 3.0,
+         "seguidores": 50.0, "visitas": 5.0}
+META = {"views_30d": 100_000, "seguidores": 20_000, "prazo": date(2027, 7, 31), "alvo_interno": date(2027, 6, 30)}
+TRAJETORIA = [           # (data, visualizações em 30 dias, seguidores) – ponto de partida e fim de cada mês
+    (date(2026, 12, 6), 11_000, 15_806),     # medido em 06/12/2026 (views: soma dos posts, estimativa)
+    (date(2026, 12, 31), 15_000, 15_850),
+    (date(2027, 1, 31), 25_000, 16_150),
+    (date(2027, 2, 28), 40_000, 16_650),
+    (date(2027, 3, 31), 55_000, 17_300),
+    (date(2027, 4, 30), 70_000, 18_050),
+    (date(2027, 5, 31), 85_000, 18_950),
+    (date(2027, 6, 30), 100_000, 20_000),    # julho de 2027 fica como margem
+]
 MEIA_VIDA_DIAS = 120     # o peso de um post cai pela metade a cada 120 dias
 MATURIDADE_DIAS = 2      # métricas medidas com menos de 2 dias de vida valem menos
 PESO_IMATURO = 0.35
@@ -61,7 +81,7 @@ PROGRAMACAO = {  # dia da semana (0 = segunda) -> (formato, pilar) da grade de m
     1: ("Feed", "Estrutura & Patrimônio"),
     2: ("Carrossel", "Proteção"),
     3: ("Feed", "Gestão da empresa"),
-    4: ("Carrossel", "Resumo da Semana"),
+    4: ("Carrossel", "Contexto & Mercado"),   # o "Resumo da Semana" genérico foi abandonado no PDCA (23/11/2026)
     5: ("Feed", "Manifesto & Marca"),
     6: ("Feed", "Manifesto & Marca"),
 }
@@ -211,8 +231,13 @@ def faixa_de(hora):
     return "Madrugada 0h-5h"
 
 
+def views_de(m):
+    """Visualizações do post; sem a métrica (posts antigos), usa o alcance como piso."""
+    return max(m.get("views") or 0.0, m.get("alcance") or 0.0)
+
+
 def pontos_de(m):
-    return sum(PESOS[k] * (m.get(k) or 0.0) for k in PESOS)
+    return PESOS["views"] * views_de(m) + sum(PESOS[k] * (m.get(k) or 0.0) for k in PESOS if k != "views")
 
 
 def br(x, casas=1):
@@ -695,15 +720,133 @@ def diagnostico(posts, ref):
     return linhas
 
 
+# --------------------------------------------------------------------------- painel da meta
+def historico_perfil(*fontes):
+    """Seguidores ao longo do tempo, das linhas PERFIL (consulta SQL ou modo "rows" do Notion)."""
+    hist = {}
+    for rows in fontes:
+        for r in rows or []:
+            pid = str(r.get("post_id") or r.get("Post ID") or "").strip().upper()
+            if pid != "PERFIL":
+                continue
+            col = data_hora(r.get("coletado") or r.get("date:Coletado em:start") or r.get("Coletado em"))
+            seg = ler_metricas(r.get("metricas") or r.get("Métricas")).get("followers")
+            if col and seg:
+                hist[col] = seg
+    return sorted(hist.items())
+
+
+def alvo_em(dia):
+    """Alvo da trajetória (views em 30 dias, seguidores) para um dia, por interpolação linear."""
+    if dia <= TRAJETORIA[0][0]:
+        return TRAJETORIA[0][1], TRAJETORIA[0][2]
+    for (d0, v0, s0), (d1, v1, s1) in zip(TRAJETORIA, TRAJETORIA[1:]):
+        if dia <= d1:
+            f = (dia - d0).days / max((d1 - d0).days, 1)
+            return round(v0 + f * (v1 - v0)), round(s0 + f * (s1 - s0))
+    return TRAJETORIA[-1][1], TRAJETORIA[-1][2]
+
+
+def painel_da_meta(posts, fila, seguidores, hist, ref, excluir=()):
+    """Onde a conta está contra a meta do usuário: 100 mil views em 30 dias e 20 mil seguidores."""
+    def sinal(x):
+        return ("+" if x > 0 else "") + br(x)
+
+    hoje = ref.astimezone(SP).date()
+    alvo_views, alvo_seg = alvo_em(hoje)
+    janela = [p for p in posts if 0 <= (ref - p["data"]).total_seconds() <= 30 * 86400]
+    views = round(sum(views_de(p["met"]) for p in janela))
+    por_formato = []
+    for fmt in ("Reels", "Carrossel", "Feed"):
+        vals = [views_de(p["met"]) for p in janela if p["formato"] == fmt]
+        if vals:
+            por_formato.append({"formato": fmt, "posts": len(vals), "views": round(sum(vals)),
+                                "mediana": statistics.median(vals), "maximo": max(vals)})
+    medidos = {p["post_id"] for p in posts}
+    sem = 0                               # publicados na Fila nos últimos 30 dias e ainda sem métricas
+    for r in fila or []:
+        pid, d = str(r.get("post_id") or "").strip(), data_hora(r.get("data"))
+        if (pid and pid not in medidos and pid not in excluir and d and r.get("formato") != "Story"
+                and str(r.get("status") or "publicado").strip().lower() == "publicado"
+                and 0 <= (ref - d).total_seconds() <= 30 * 86400):
+            sem += 1
+    ref_liam = [views_de(p["met"]) for p in janela if p["fonte"] == "LIAM"] or [views_de(p["met"]) for p in janela]
+    estimadas = round(sem * statistics.median(ref_liam)) if sem and ref_liam else 0
+    total = views + estimadas
+
+    seg_atual = hist[-1][1] if hist else seguidores
+    var7 = var28 = None
+    if len(hist) >= 2:
+        t_ult = hist[-1][0]
+
+        def antes(dias, tolerancia):
+            cand = [(abs((t_ult - t).total_seconds() / 86400 - dias), s) for t, s in hist[:-1]]
+            cand = [c for c in cand if c[0] <= tolerancia]
+            return min(cand)[1] if cand else None
+
+        a7, a28 = antes(7, 2.5), antes(28, 5)
+        var7 = seg_atual - a7 if a7 else None
+        var28 = seg_atual - a28 if a28 else None
+    semanas = max((META["alvo_interno"] - hoje).days / 7, 1)
+    ritmo_seg = (META["seguidores"] - seg_atual) / semanas if seg_atual else None
+    cresc_views = ((META["views_30d"] / total) ** (1 / semanas) - 1) if total else None
+    marco = next(((d, v, s) for d, v, s in TRAJETORIA[1:] if d >= hoje), TRAJETORIA[-1])
+
+    linhas = ["## Painel da meta (100 mil views em 30 dias e 20 mil seguidores até jul/2027)"]
+    dif = total - alvo_views
+    txt = f"- **Visualizações em 30 dias**: {br(views)} nos {len(janela)} posts medidos"
+    if sem:
+        txt += f" (+ ~{br(estimadas)} estimadas em {sem} posts ainda sem métricas)"
+    txt += f" · alvo de hoje na trajetória: {br(alvo_views)} · "
+    txt += (f"**no ritmo ({sinal(dif)})**." if dif >= 0 else
+            f"**abaixo em {br(-dif)} ({br(100 * dif / alvo_views, 0)}%)**.")
+    linhas.append(txt)
+    if por_formato:
+        linhas.append("- Por formato (30 dias): " + "; ".join(
+            f"{f['formato']} – {f['posts']} posts, {br(f['views'])} views, mediana {br(f['mediana'])}, "
+            f"máximo {br(f['maximo'])}" for f in por_formato) + ".")
+    if seg_atual:
+        dif_s = seg_atual - alvo_seg
+        txt = (f"- **Seguidores**: {br(seg_atual)} · alvo de hoje: {br(alvo_seg)} · "
+               + (f"**no ritmo ({sinal(dif_s)})**." if dif_s >= 0 else f"**abaixo em {br(-dif_s)}**."))
+        if var7 is not None:
+            txt += f" Últimos 7 dias: {sinal(var7)}."
+        if var28 is not None:
+            txt += f" Últimos 28 dias: {sinal(var28)}."
+        if ritmo_seg is not None and ritmo_seg > 0:
+            txt += f" Ritmo necessário: +{br(ritmo_seg, 0)} por semana até {META['alvo_interno']:%d/%m/%Y}."
+        linhas.append(txt)
+    txt = (f"- Próximo marco: {marco[0]:%d/%m/%Y} – {br(marco[1])} views em 30 dias e {br(marco[2])} seguidores.")
+    if cresc_views is not None and cresc_views > 0:
+        txt += (f" Para chegar a {br(META['views_30d'])} até {META['alvo_interno']:%d/%m/%Y}, as views precisam "
+                f"crescer ~{br(100 * cresc_views, 0)}% por semana.")
+    linhas.append(txt)
+    linhas.append("- _Views = soma das visualizações dos posts publicados nos últimos 30 dias (última coleta de "
+                  "cada um). Não inclui Stories nem posts mais antigos: o número oficial é o do painel "
+                  "profissional do Instagram._")
+    return {"data": hoje.isoformat(), "views_30d_medidas": views, "views_30d_estimadas": estimadas,
+            "views_30d": total, "posts_medidos": len(janela), "posts_sem_metricas": sem,
+            "alvo_views_hoje": alvo_views, "por_formato": por_formato, "seguidores": seg_atual,
+            "alvo_seguidores_hoje": alvo_seg, "variacao_7d": var7, "variacao_28d": var28,
+            "seguidores_por_semana_necessarios": round(ritmo_seg, 1) if ritmo_seg is not None else None,
+            "crescimento_semanal_views_necessario": round(cresc_views, 4) if cresc_views is not None else None,
+            "proximo_marco": {"data": marco[0].isoformat(), "views_30d": marco[1], "seguidores": marco[2]},
+            "meta": {"views_30d": META["views_30d"], "seguidores": META["seguidores"],
+                     "prazo": META["prazo"].isoformat(), "alvo_interno": META["alvo_interno"].isoformat()},
+            "linhas": linhas}
+
+
 def tabela(cab, linhas):
     out = ["| " + " | ".join(cab) + " |", "|" + "---|" * len(cab)]
     out += ["| " + " | ".join(str(c) for c in l) + " |" for l in linhas]
     return "\n".join(out)
 
 
-def relatorio(posts, base, seguidores, modelo, amostras, plano, conc, ref):
+def relatorio(posts, base, seguidores, modelo, amostras, plano, conc, ref, meta=None):
     liam = [p for p in posts if p["fonte"] == "LIAM"]
     linhas = [f"# LIAM – relatório de aprendizado ({ref.astimezone(SP):%d/%m/%Y %H:%M})", ""]
+    if meta:
+        linhas += meta["linhas"] + ["", "## Aprendizado"]
     linhas.append(f"- Posts analisados: {len(posts)} (LIAM: {len(liam)}; histórico: {len(posts) - len(liam)}); "
                   f"maduros (≥{MATURIDADE_DIAS} dias de métricas): {sum(p['maduro'] for p in posts)}.")
     linhas.append(f"- Score 100 = mediana dos últimos {JANELA_BASE} posts maduros = {br(base)} pontos.")
@@ -717,8 +860,9 @@ def relatorio(posts, base, seguidores, modelo, amostras, plano, conc, ref):
     if sum(p["maduro"] for p in liam) < 10:
         linhas.append("- **Fase de exploração**: menos de 10 posts LIAM maduros; conclusões ainda são hipóteses.")
     linhas += ["", "## Posts recentes", tabela(
-        ["Data (SP)", "Fonte", "Formato", "Alcance", "Curt.", "Coment.", "Salv.", "Compart.", "Pontos", "Score", "Maduro"],
-        [[p["data_sp"], p["fonte"], p["formato"] or "–", br(p["met"].get("alcance")), br(p["met"].get("curtidas")),
+        ["Data (SP)", "Fonte", "Formato", "Views", "Alcance", "Curt.", "Coment.", "Salv.", "Compart.", "Pontos", "Score", "Maduro"],
+        [[p["data_sp"], p["fonte"], p["formato"] or "–", br(p["met"].get("views")), br(p["met"].get("alcance")),
+          br(p["met"].get("curtidas")),
           br(p["met"].get("comentarios")), br(p["met"].get("salvos")), br(p["met"].get("compart")),
           br(p["pontos"]), p["score"], "sim" if p["maduro"] else "não"] for p in posts[:12]])]
     diag = diagnostico(posts, ref)
@@ -776,8 +920,9 @@ def relatorio(posts, base, seguidores, modelo, amostras, plano, conc, ref):
                           f"{p['link'] or ''}")
         if conc["palavras_outliers"]:
             linhas.append(f"- Palavras recorrentes nos destaques: {', '.join(conc['palavras_outliers'])}")
-    linhas += ["", "_Método: pontos = 0,05·alcance + curtidas + 2·comentários + 3·salvamentos + 4·compartilhamentos "
-               "+ 5·seguidores + 0,5·visitas; regressão bayesiana conjunta em escala log, peso por recência "
+    linhas += ["", "_Método: pontos = visualizações + 30·compartilhamentos + 15·salvamentos + 10·comentários "
+               "+ 3·curtidas + 50·seguidores ganhos + 5·visitas ao perfil (fórmula alinhada à meta em 06/12/2026; "
+               "o motor recalcula todos os posts a cada execução); regressão bayesiana conjunta em escala log, peso por recência "
                f"(meia-vida {MEIA_VIDA_DIAS} dias), decisão por Thompson sampling._"]
     return "\n".join(linhas) + "\n"
 
@@ -788,6 +933,7 @@ def main():
     ap.add_argument("--fila", help="JSON da consulta da Fila Instagram")
     ap.add_argument("--metricas", help="JSON da consulta das Métricas Instagram")
     ap.add_argument("--concorrentes", help="JSON da consulta Concorrentes – Posts (opcional)")
+    ap.add_argument("--perfil", help="JSON com o histórico das linhas PERFIL (opcional; variação de seguidores)")
     ap.add_argument("--data", help="data do post a planejar (AAAA-MM-DD); padrão: hoje em São Paulo")
     ap.add_argument("--saida", default=str(Path(__file__).parent / "saida"))
     ap.add_argument("--excluir", default=str(Path(__file__).parent / "excluidos.txt"),
@@ -802,7 +948,14 @@ def main():
                    if l.split("#")[0].strip()}
     rng = random.Random(int(dia_alvo.strftime("%Y%m%d")))   # mesmo dia = mesma recomendação
 
-    posts, seguidores = montar_posts(carregar(a.fila), carregar(a.metricas), agora, excluir)
+    fila_rows, met_rows = carregar(a.fila), carregar(a.metricas)
+    posts, seguidores = montar_posts(fila_rows, met_rows, agora, excluir)
+    try:                                   # o painel é informativo: uma falha nele não pode parar o plano do dia
+        meta = painel_da_meta(posts, fila_rows, seguidores, historico_perfil(met_rows, carregar(a.perfil)),
+                              agora, excluir)
+    except Exception as erro:              # pragma: no cover
+        print(f"[aviso] painel da meta não calculado: {erro}")
+        meta = None
     base = aplicar_score(posts) if posts else 1.0
     conc = analisar_concorrentes(carregar(a.concorrentes)) if a.concorrentes else None
     priors = priors_dos_concorrentes(conc)
@@ -828,8 +981,9 @@ def main():
     conc_json = {k: v for k, v in (conc or {}).items() if not k.startswith("_")} or None
     (out / "recomendacao.json").write_text(json.dumps(
         {"gerado_em": agora.isoformat(), "base_pontos": base, "seguidores": seguidores, "plano": plano,
+         "meta": {k: v for k, v in (meta or {}).items() if k != "linhas"} or None,
          "efeitos": efeitos, "concorrentes": conc_json}, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    md = relatorio(posts, base, seguidores, modelo, amostras, plano, conc, agora)
+    md = relatorio(posts, base, seguidores, modelo, amostras, plano, conc, agora, meta)
     (out / "relatorio.md").write_text(md, encoding="utf-8")
     print(md)
 

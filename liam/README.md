@@ -3,9 +3,15 @@
 LIAM (Ludo Inteligência Artificial de Marketing) decide o conteúdo do Instagram com base em dados:
 dos próprios posts e dos concorrentes. Este script é a parte "machine learning" do ciclo PDCA.
 
+- **Meta do usuário (06/12/2026)**: 100 mil visualizações na janela móvel de 30 dias e 20 mil seguidores até
+  julho de 2027 (alvo interno: 30/06/2027). O relatório abre com o **Painel da meta**: views dos posts dos
+  últimos 30 dias, seguidores, alvo do dia na trajetória mês a mês (`TRAJETORIA` em `liam.py`), o que falta e o
+  ritmo necessário. Estratégia: seção "Meta e estratégia de crescimento" de `marca/ESTRATEGIA.md` e do Manual.
 - **Score LIAM** de cada post: 100 = mediana dos últimos 30 posts próprios maduros (200 = o dobro).
-  Pontos = 0,05·alcance + curtidas + 2·comentários + 3·salvamentos + 4·compartilhamentos
-  + 5·seguidores ganhos + 0,5·visitas ao perfil.
+  Pontos = visualizações + 30·compartilhamentos + 15·salvamentos + 10·comentários + 3·curtidas
+  + 50·seguidores ganhos + 5·visitas ao perfil (1 ponto = 1 visualização). Até 05/12/2026 a fórmula era
+  0,05·alcance + curtidas + 2·comentários + 3·salvamentos + 4·compartilhamentos + 5·seguidores + 0,5·visitas:
+  os Scores gravados na Fila antes de 07/12/2026 estão na escala antiga; o motor recalcula todos a cada execução.
 - **Efeitos**: regressão bayesiana conjunta (formato, pilar, gancho, layout, tema, origem, faixa,
   dia, humano), com peso maior para posts recentes, controle de época (fase LIAM × histórico)
   e ponto de partida vindo dos concorrentes.
@@ -24,8 +30,14 @@ Os dados ficam fora do Git (`liam/dados/` e `liam/saida/` estão no .gitignore; 
    `liam/dados/concorrentes.json`.
 2. `python3 liam/liam.py --fila liam/dados/fila.json --metricas liam/dados/metricas.json --concorrentes liam/dados/concorrentes.json --data AAAA-MM-DD`
    (`--data` = dia do post que será criado).
-3. Leia `liam/saida/relatorio.md` (diagnóstico, efeitos, plano sugerido, radar de concorrentes).
-   `liam/saida/scores.json` traz o Score LIAM e as métricas de cada post para gravar na Fila.
+3. Leia `liam/saida/relatorio.md` (painel da meta, diagnóstico, efeitos, plano sugerido, radar de concorrentes).
+   `liam/saida/scores.json` traz o Score LIAM e as métricas de cada post para gravar na Fila;
+   `liam/saida/recomendacao.json` traz o painel em `meta`.
+   Opcional (variação de seguidores em 7 e 28 dias no painel): salve o histórico das linhas PERFIL em
+   `liam/dados/perfil.json` e acrescente `--perfil liam/dados/perfil.json`. Use o modo "rows" de
+   `notion-query-data-sources` (não gasta a cota de SQL): data source d1d8ac53-e8aa-4d0c-91fb-b0ead7034cdf,
+   filtro `Post ID` = "PERFIL", ordem `Coletado em` decrescente, limite 40, propriedades `Post ID`, `Métricas`
+   e `Coletado em`. O motor aceita o resultado como vier (SQL ou rows).
 4. Posts de teste, duplicados ou publicados por engano: acrescente o ID em `liam/excluidos.txt`.
 
 ### Consulta 1 – Fila (características + resultados)
@@ -60,14 +72,20 @@ pasta do Google Drive "Fotos e Vídeos Luis - LIAM" está no Mac). Detalhes dos 
 
 ## De onde vêm os dados
 
-- Cenário Make **"LIAM – Dados (métricas e concorrentes)"**: insights dos posts próprios
-  (alcance, curtidas, comentários, salvamentos, compartilhamentos, visualizações) e posts públicos
-  dos perfis ativos em 🎯 Perfis monitorados (Business Discovery: curtidas, comentários, views).
-  No plano grátis do Make roda 1x por semana (segunda, 05:10); com o plano Core pode ser diário.
+- Cenário Make **"LIAM – Dados (métricas e concorrentes)"**: desde 06/12/2026 roda **todo dia às 05:10** e
+  grava os seguidores (linha PERFIL) e os insights dos **últimos 20 posts próprios** (alcance, curtidas,
+  comentários, salvamentos, compartilhamentos, visualizações), inclusive os que a equipe publica fora da Fila.
+  Antes era semanal e só trazia os últimos 7 posts, por isso metade dos posts ficava sem métricas.
+  Às segundas grava também os posts públicos (2 a 9 dias) dos perfis ativos em 🎯 Perfis monitorados
+  (Business Discovery: curtidas, comentários, views).
 - Fila Instagram: características de cada post (preenchidas pela rotina LIAM ao criar o post).
 
 ## Limites conhecidos
 
+- O painel soma as views dos posts publicados nos últimos 30 dias. Não inclui Stories nem views de posts
+  antigos, e a API do Make não entrega o total de visualizações da conta: o número oficial é o do painel
+  profissional do Instagram. Seguidores ganhos e visitas ao perfil por post não vêm na coleta (a API não dá
+  para Reels); o peso deles só conta se a métrica existir.
 - Poucos posts = muita incerteza: o relatório avisa "fase de exploração" até haver 10 posts LIAM maduros.
 - Concorrentes não têm alcance nem salvamentos (a API não fornece); o índice usa curtidas + 2·comentários.
 - "humano" em posts antigos é inferido pela legenda/formato; nos posts LIAM vem do Layout "foto" ou "video",
