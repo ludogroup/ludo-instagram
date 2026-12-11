@@ -870,3 +870,52 @@ def reel(frames, out, secs=3.6, fade=0.7):
            "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return out
+
+
+def comparativo(label, title, a, b, nota=None, foot=None, dark=False, page=None, title_size=60):
+    """Comparativo A x B em duas colunas (padrão "o que pensam x o que realmente é", conteúdo para salvar).
+    a, b: (titulo_da_coluna, [itens curtos]) – até 4 itens por coluna, cada um com até ~6 palavras.
+    A coluna b é a destacada (painel suave e cabeçalho em azul). nota: linha curta abaixo (ex.: fonte/regra).
+    Incluído em 11/12/2026 (teste LIAM; referência visual: comparativos em duas colunas de concorrentes)."""
+    bg = NAVY if dark else PAPER
+    img = Image.new("RGBA", (W, H), bg + (255,)); d = ImageDraw.Draw(img)
+    ink, soft, acc = (OFF, G2, _h("8fa5ff")) if dark else (NAVY, GRAPH, BLUE)
+    d.line([M, 150 + TOP, M + 56, 150 + TOP], fill=CARAMEL, width=2)
+    spaced(d, M, 170 + TOP, label, font("sans-sb", 20), soft)
+    y = 250 + TOP
+    for line in title:
+        rich_line(d, M - 3, y, line, title_size, ink, acc); y += int(title_size * 1.2)
+    y += 56
+    gap = 60
+    colw = (W - 2 * M - gap) // 2
+    xa, xb = M, M + colw + gap
+    fh, fi = font("sans-sb", 22), font("sans-m", 29)
+    # alturas
+    def linhas(itens):
+        return [wrap(d, t, fi, colw - 56) for t in itens]
+    la, lb = linhas(a[1]), linhas(b[1])
+    alt_item = lambda ls: 30 + len(ls) * 40 + 30
+    corpo = max(sum(alt_item(x) for x in la), sum(alt_item(x) for x in lb))
+    topo, base = y, y + 90 + corpo
+    ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    painel = (255, 255, 255, 20) if dark else (0, 33, 77, 14)
+    od.rounded_rectangle([xb - 24, topo - 24, W - M, base + 6], radius=6, fill=painel)
+    rule = (255, 255, 255, 50) if dark else (0, 33, 77, 40)
+    img.alpha_composite(ov); ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    for x, (cab, _), ls, cor_cab, cor_txt in ((xa, a, la, soft, soft), (xb, b, lb, acc, ink)):
+        spaced(d, x, topo, cab.upper(), fh, cor_cab, 0.2)
+        yy = topo + 60
+        for bloco in ls:
+            od.line([x, yy, x + colw - (16 if x == xb else 0), yy], fill=rule, width=1)
+            yy += 28
+            d.ellipse([x, yy + 14, x + 9, yy + 23], fill=CARAMEL)
+            for l in bloco:
+                d.text((x + 28, yy), l, font=fi, fill=cor_txt); yy += 40
+            yy += 30
+    img.alpha_composite(ov)
+    if nota:
+        fn = font("sans-l", 26); yy = base + 50
+        for l in wrap(d, nota, fn, W - 2 * M):
+            d.text((M, yy), l, font=fn, fill=soft); yy += 38
+    _footer(img, d, dark, foot, page)
+    return img.convert("RGB")
