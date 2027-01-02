@@ -111,10 +111,15 @@ LAYOUTS_POR_FORMATO = {
     "Carrossel": ["pontos", "numero", "grafico", "editorial", "foto"],   # miolo; capa editorial e fecho manifesto
     "Reels": ["video"],   # 26/10/2026: Reels só com gravação real (sem vídeo montado com artes ou fotos)
 }
-# Regra do usuário (26/10/2026): vídeo só com gravação real da pasta do Drive. O plano do dia é para a vaga
-# variada, que passa a ser só Feed ou Carrossel; a vaga de vídeo usa um corte real do Banco de mídia.
+# Regra do usuário (26/10/2026): vídeo só com gravação real da pasta do Drive. Por isso o plano do dia escolhe
+# só entre Feed e Carrossel; o Reels usa um corte real do Banco de mídia.
+# Regra do usuário (02/01/2027): 1 post por dia no feed (antes eram 2), com a imagem do Luis como primeira escolha.
 # "Reels" continua em UNIVERSO["formato"] para o aprendizado com o histórico.
 FORMATOS_VAGA_VARIADA = ["Feed", "Carrossel"]
+REGRA_FEED = ("Regra do usuário (02/01/2027): 1 post por dia no feed, com a imagem do Luis primeiro. Havendo Reels "
+              "com gravação real, ele é o post do dia; depois vêm a foto com frase e o carrossel com o Luis na capa "
+              "(foto aprovada no Padrão de imagem). Formato e layout abaixo valem só quando não houver material "
+              "aprovado dele; tema, pilar, gancho e faixa valem sempre.")
 INSIGHT_PARA_CAMPO = {"reach": "alcance", "likes": "curtidas", "comments": "comentarios",
                       "saved": "salvos", "shares": "compart", "follows": "seguidores",
                       "profile_visits": "visitas", "views": "views",
@@ -517,7 +522,7 @@ def evidencia(p, n):
 def planejar(modelo, amostras, dia_alvo, rng, base):
     fmt_prog, pilar_prog = PROGRAMACAO[dia_alvo.weekday()]
     dia = DIAS[dia_alvo.weekday()]
-    plano = {"data": dia_alvo.isoformat(), "dia": dia,
+    plano = {"data": dia_alvo.isoformat(), "dia": dia, "regra_feed": REGRA_FEED,
              "programacao": {"formato": fmt_prog, "pilar": pilar_prog}, "escolhas": {}}
     if modelo is None:
         plano["escolhas"]["formato"] = {"valor": fmt_prog, "motivo": "programação (sem dados)"}
@@ -893,6 +898,7 @@ def relatorio(posts, base, seguidores, modelo, amostras, plano, conc, ref, meta=
                 f"{var}={v} {vezes(math.exp(c))}" for (var, v), c in sorted(modelo.priors.items())) + ".")
 
     linhas += ["", f"## Plano sugerido para {plano['data']} ({plano['dia']})",
+               REGRA_FEED, "",
                f"Grade: {plano['programacao']['formato']} · {plano['programacao']['pilar']}."]
     for var, c in plano["escolhas"].items():
         linhas.append(f"- **{var}**: {c['valor']} — {c['motivo']}")

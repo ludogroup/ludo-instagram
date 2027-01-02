@@ -41,10 +41,12 @@ não só repetir com mais volume.
 2. Os sinais que mais pesam na distribuição são tempo assistido, envios por alcance e curtidas por alcance.
    Todo post precisa de um motivo para ser enviado a alguém ou salvo.
 3. Vídeo real do Luis é o formato da meta. Arte estática sustenta a presença, mas não entrega a meta sozinha:
-   60 artes por mês rendem cerca de 5 mil views.
+   de 27/11 a 31/12/2026, 70 artes renderam 8,8 mil views (média de 126 por post). Com 1 post por dia no feed
+   (regra de 02/01/2027), 30 artes rendem cerca de 3 a 4 mil views por mês: o que repõe o volume é a imagem do
+   Luis (Reels e foto com frase).
 
 **Alavancas, em ordem de prioridade**
-1. **Reels com o Luis: 5 por semana (mínimo 4), na vaga nobre.** Desempenho esperado: mediana de 1.000 views por
+1. **Reels com o Luis: 5 por semana (mínimo 4). Havendo Reels, ele é o post do dia.** Desempenho esperado: mediana de 1.000 views por
    Reels até 28/02/2027 e de 3.000 até 30/06/2027.
    - Série-âncora "Pergunta do dia": as perguntas sobre dinheiro mais buscadas, respondidas pelo Luis em 20 a 45 s
      (máximo 60). Outras: "Em 30 segundos" (a notícia do dia e o que muda no bolso) e cortes de podcast,
@@ -58,14 +60,15 @@ não só repetir com mais volume.
      Notion). O Luis grava em uma sessão e a equipe sobe os arquivos originais numa subpasta
      `AAMMDD_Gravacao_Reels` da pasta do Drive; a rotina de mídias corta e legenda. Vídeo bruto passa pela pasta
      antes de ser publicado, para sair com legenda, título, capa e horário certos.
-2. **Carrossel e Feed "para enviar e salvar" (vaga variada).** Só entra o que passa no teste: "alguém mandaria
+2. **Carrossel e Feed "para enviar e salvar" (post do dia quando não houver Reels).** Só entra o que passa no teste: "alguém mandaria
    isto para um amigo, sócio ou cônjuge, ou salvaria para consultar?".
    - Passam: checklist, passo a passo, comparativo A x B, prazos e calendário, erros comuns, perguntas para fazer
      antes de decidir, frase do Luis.
    - Não passam: dado isolado, resumo genérico da semana, manifesto institucional sem pessoas, notícia sem ação
      para o leitor.
    - Capa: promessa específica com a palavra que a pessoa buscaria ("13º: o que pagar primeiro"), não título
-     institucional. Último slide: "Envie para quem precisa decidir isso" e "Siga @luisdornela.oficial".
+     institucional. Com foto aprovada do Luis, ela entra na capa, junto com a manchete. Último slide: "Envie
+     para quem precisa decidir isso" e "Siga @luisdornela.oficial".
 3. **Stories todos os dias** (2 por dia, quando o token da Meta estiver no Make): o Reels do dia, bastidor real e
    chamada para o carrossel.
 4. **Distribuição** (depende do Luis e da equipe; registrar no PDCA quando acontecer): collab nos Reels com
@@ -176,14 +179,21 @@ testes A/B e a própria grade semanal abaixo. Toda mudança relevante vai para o
 | Sexta | Carrossel (5 slides) | Contexto & Mercado (tema da semana com prazo ou lista prática) |
 | Sábado | Feed (1 arte) | Manifesto & Marca, Bastidores ou dica rápida |
 | Domingo | Feed (manifesto ou reflexão) | Manifesto & Marca |
-## Frequência (regra do usuário, 14/10/2026; prioridade das vagas ajustada em 06/12/2026)
-- Feed: 2 publicações por dia, em janelas diferentes. Uma de vídeo real da equipe (corte do Banco de mídia,
-  dentro do limite por pasta) só quando houver gravação real disponível; a outra alternando entre Feed e
-  Carrossel. Sem vídeo real disponível, as duas são Feed e Carrossel (uma de cada).
-  A grade acima indica o formato da vaga variada (a grade de 26/10/2026 trocou os Reels por Feed/Carrossel).
-- Vaga nobre = noite (agendar 20:55, sai às 21h): é do Reels sempre que houver um; sem Reels, da frase do Luis.
-  A vaga variada vai para 11:55 ou 17:55. O motor pode mudar a faixa com evidência forte.
+
+## Frequência (regra do usuário, 02/01/2027: 1 post por dia no feed; antes, 2 por dia desde 14/10/2026)
+- Feed: 1 publicação por dia. Contam Feed, Carrossel e Reels com Data de hoje na Fila, inclusive os criados pelo
+  usuário em outra conversa. Se já houver 1 para hoje, não crie outro. Notícia urgente entra no lugar do post
+  planejado (troque ou adie), nunca como 2º.
+- Escolha do post do dia, nesta ordem (a imagem do Luis vem primeiro):
+  1. Reels com o Luis, com gravação real (corte do Banco de mídia, dentro do limite por pasta).
+  2. Foto com frase, ou carrossel com o Luis na capa, com foto aprovada no "Padrão de imagem do Luis".
+  3. Sem material aprovado dele: carrossel "para enviar e salvar" ou frase assinada por ele, o que os dados
+     indicarem, sem repetir o formato do dia anterior. A grade acima vale para este caso.
+- Horário: a faixa que os dados indicarem para o formato. Ponto de partida: Reels e foto com frase na noite
+  (agendar 20:55, sai às 21h); carrossel no fim de tarde (agendar 17:55). O motor pode mudar a faixa com
+  evidência forte.
 - Com poucos cortes disponíveis, distribua-os ao longo da semana (um por dia) em vez de gastar todos de uma vez.
+- Stories: continuam 2 por dia (veja "Vídeos: só com gravação real").
 
 ## Limite de posts estatísticos (regra do usuário, 28/11/2026)
 - No máximo 2 publicações estatísticas por dia, somando Feed, Carrossel, Reels e Stories: tudo o que tem Data
@@ -197,9 +207,9 @@ testes A/B e a própria grade semanal abaixo. Toda mudança relevante vai para o
   legenda não torna a publicação estatística.
 - Antes de criar, conte na Fila as estatísticas de hoje; atingidas 2, o que falta é não estatístico. Notícia
   urgente com dado novo entra no lugar de uma estatística já planejada para hoje (troque ou adie), nunca como 3ª.
-- Padrão sugerido: 1 carrossel de dado + 1 Story com o dado-chave; o outro post e o outro Story com o Luis (frase
-  real, corte ou foto), lista prática ou manifesto, sem número em destaque. Sem falas inéditas do Luis, use
-  frase com ideia, lista prática ou mito x verdade, nunca uma 3ª arte de número.
+- Padrão sugerido: quando o post do dia for um carrossel de dado, 1 Story com o dado-chave e o outro Story com o
+  Luis (foto com frase, corte ou bastidor real) ou com uma ideia sem número em destaque. Nunca uma 3ª publicação
+  de número no mesmo dia.
 - Registre "estatístico" ou "não estatístico" em Teste A/B, para o PDCA comparar os dois grupos.
 
 ## Vídeos: só com gravação real (regra do usuário, 26/10/2026)
@@ -209,16 +219,24 @@ testes A/B e a própria grade semanal abaixo. Toda mudança relevante vai para o
   "Reels de artes", função `reel`) ou com imagens geradas por IA. Esse conteúdo vira Carrossel ou Feed.
 - Próxima etapa (ainda não liberada): vídeos do Luis criados com IAs de vídeo. Só quando o usuário liberar no
   Manual do LIAM.
-- Stories: 2 por dia, de preferência um para cada post do feed (podem repetir o conteúdo), publicados depois
-  do post e em horário diferente dele. Entram na fila todos os dias, mesmo antes do token da Meta: saem
+- Stories: 2 por dia. Um chama o post do dia (pode repetir o conteúdo) e sai depois dele; o outro sai em outra
+  faixa, de preferência com o Luis (foto com frase, bastidor real ou corte) ou com o tema do dia.
+  Entram na fila todos os dias, mesmo antes do token da Meta: saem
   assim que o token estiver no Make. Publicados pelo cenário "LIAM – Publicador Stories" (Graph API); o
   publicador do feed ignora itens "Story".
 
-## Luis em destaque: foto com frase (regra do usuário, 31/10/2026)
-O usuário quer humanizar mais e aparecer mais. Referências de estilo enviadas por ele: @rony (Rony Meisler),
-@g4.business e @guilhermebenchimol – foto grande do líder + frase curta com uma palavra em destaque.
-- Presença: o Luis aparece (foto real, quadro de vídeo ou corte) em pelo menos 1 dos 2 posts do feed por dia e em
-  pelo menos 1 dos 2 Stories por dia, sempre que houver material disponível no Banco de mídia.
+## Luis em destaque: foto com frase (regras do usuário, 31/10/2026 e 02/01/2027)
+O usuário quer humanizar mais e aparecer mais. Em 02/01/2027 pediu para colocar mais a imagem dele nos posts,
+porque ela gera mais engajamento (no motor, em 01/01/2027: posts com pessoas ×1,39, P 97%; Reels ×1,54, P 94%).
+Referências de estilo enviadas por ele: @rony (Rony Meisler), @g4.business e @guilhermebenchimol – foto grande
+do líder + frase curta com uma palavra em destaque.
+- Presença: o Luis aparece (foto real, quadro de vídeo ou corte) no post do dia e em pelo menos 1 dos 2 Stories,
+  sempre que houver material aprovado no Banco de mídia. Referência: pelo menos 5 dos 7 posts da semana com a
+  imagem dele.
+- Onde a imagem dele entra: Reels (o vídeo e a capa), foto com frase, capa de carrossel (foto com a manchete) e
+  slide de fechamento do carrossel (foto com frase ou convite para seguir).
+- Sem material aprovado, ele continua presente pela frase sem foto, assinada por ele, e a rotina avisa no final
+  que o post saiu sem a imagem dele e o que a equipe precisa enviar.
 - "Foto com frase" (layout `frase`): no mínimo 3 por semana, como Feed avulso, capa de carrossel (01/05 + swipe)
   ou Story. O LIAM pode aumentar com os dados; para reduzir abaixo de 3, só com orientação do usuário.
   - Frase dita pelo Luis (`aspas=True`): trecho fiel da transcrição (Banco de mídia: Transcrição dos cortes e

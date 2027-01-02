@@ -20,9 +20,14 @@ O LIAM usa fotos e vídeos reais para humanizar os posts (eventos, palestras, fe
 
 ## Fotos do Luis (padrão de 02/11/2026)
 
-O Luis aparece em vários posts por semana ("foto com frase"). Para ele sair bonito e com cara de marca premium,
-o LIAM só usa fotos que passam no "Padrão de imagem do Luis" (`marca/ESTRATEGIA.md`). O que mais ajuda:
+Desde 02/01/2027 o feed tem 1 post por dia, e a imagem do Luis é a primeira escolha desse post (Reels, foto com
+frase ou capa de carrossel): a referência é ele aparecer em pelo menos 5 dos 7 posts da semana. Sem foto ou vídeo
+aprovado, o post sai sem a imagem dele. Para ele sair bonito e com cara de marca premium, o LIAM só usa fotos que
+passam no "Padrão de imagem do Luis" (`marca/ESTRATEGIA.md`). O que mais ajuda:
 
+- **Fotos novas toda semana:** 5 a 10 fotos do Luis em ocasiões diferentes (reunião, evento, escritório,
+  gravação), uma subpasta por ocasião. Cada pasta rende até 5 fotos, então várias pastas pequenas ajudam mais
+  do que uma grande.
 - **Ensaio a cada 2–3 meses** (30–40 fotos): fotógrafo, ou iPhone com luz de janela de lado/frente. Arquivo
   original, sem filtro. Subpasta `AAMMDD_Ensaio_Luis` com `contexto.txt` dizendo "Luis Dornela, CEO do Ludo Group".
 - **Variações:** close e meio corpo olhando para a câmera (sorriso leve e sério confiante); meio corpo com
